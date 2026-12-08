@@ -55,6 +55,7 @@ func TestUserHasPermission(t *testing.T) {
 		string(constants.FileRequestDelete),
 		string(constants.IntellectualObjectRequestDelete),
 		string(constants.DeletionRequestApprove),
+		string(constants.MoveRequestApprove),
 	}
 	for _, perm := range constants.Permissions {
 		if slice.Contains(constants.ForbiddenToAll, perm) || slice.Contains(sysAdminCannot, string(perm)) {

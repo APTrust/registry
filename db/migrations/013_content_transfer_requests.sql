@@ -13,7 +13,7 @@ on conflict ("version") do update set started_at = now();
 
 -- public.transfer_requests definition
 
-CREATE TABLE public.transfer_requests (
+CREATE TABLE IF NOT EXISTS public.transfer_requests (
 	id bigserial NOT NULL,
 	institution_id int4 NOT NULL,
 	requested_by_id int4 NOT NULL,
@@ -25,15 +25,15 @@ CREATE TABLE public.transfer_requests (
 	cancelled_at timestamp NULL,
 	CONSTRAINT transfer_requests_pkey PRIMARY KEY (id)
 );
-CREATE INDEX index_transfer_requests_institution_id ON public.transfer_requests USING btree (institution_id);
+CREATE INDEX IF NOT EXISTS index_transfer_requests_institution_id ON public.transfer_requests USING btree (institution_id);
 
 -- public.transfer_requests_intellectual_objects definition
 
-CREATE TABLE public.transfer_requests_intellectual_objects (
+CREATE TABLE IF NOT EXISTS public.transfer_requests_intellectual_objects (
      transfer_request_id int4 NOT NULL,
 	intellectual_object_id int4 NOT NULL
 );
-CREATE UNIQUE INDEX index_trio_unique ON public.transfer_requests_intellectual_objects USING btree (transfer_request_id, intellectual_object_id);
+CREATE UNIQUE INDEX IF NOT EXISTS index_trio_unique ON public.transfer_requests_intellectual_objects USING btree (transfer_request_id, intellectual_object_id);
 
 -- public.transfer_requests_view source
 

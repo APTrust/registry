@@ -80,6 +80,8 @@ var DropOrder = []string{
 	"alerts_users",
 	"alerts_premis_events",
 	"alerts",
+	"transfer_requests_intellectual_objects",
+	"transfer_requests",
 	"deletion_requests_generic_files",
 	"deletion_requests_intellectual_objects",
 	"deletion_requests",

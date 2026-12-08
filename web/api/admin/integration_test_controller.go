@@ -188,6 +188,16 @@ func prepareObjectDeletionPreconditions(objID int64) (*pgmodels.WorkItem, error)
 	return item, err
 }
 
+// PrepareObjectMove sets up preconditions for an object transfer operation.
+// This runs only in the test and integration environments. It returns
+// a WorkItem for transfer of the specified object.
+//
+// POST /admin-api/v3/prepare_object_move/:id
+func PrepareObjectMove(c *gin.Context) {
+	api.AbortIfError(c, common.ErrNotSupported)
+	return
+}
+
 // Check some preconditions to ensure it's safe to run the methods above.
 // Because those methods circumvent deletion business logic, we want to
 // make sure they run only in safe environments.

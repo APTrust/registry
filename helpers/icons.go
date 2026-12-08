@@ -30,6 +30,7 @@ var IconMap = map[string]string{
 	constants.ActionRestoreFile:    "file_download",
 	constants.ActionRestoreObject:  "file_download",
 	constants.ActionGlacierRestore: "file_download",
+	constants.ActionMove:           "file_export",
 }
 
 // BadgeClassMap maps work item status and other constant values
