@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM golang:1.25-alpine
+FROM golang:1.26-alpine
 
 RUN apk update && \
     apk add --no-cache upx make build-base bash git
@@ -49,9 +49,6 @@ ENV AWS_SECRET_ACCESS_KEY=<yoursecretkey>
 ENV AWS_REGION=us-east-1
 
 ENV ENABLE_TWO_FACTOR_SMS=true
-
-ENV ENABLE_TWO_FACTOR_AUTHY=true
-ENV AUTHY_API_KEY=<yourkey>
 
 ENV OTP_EXPIRATION="15m"
 

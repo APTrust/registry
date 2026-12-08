@@ -61,7 +61,7 @@ func GenericFileByID(id int64) (*GenericFile, error) {
 			return q.Order("premis_event.date_time desc"), nil
 		}).
 		Relation("Checksums", func(q *pg.Query) (*pg.Query, error) {
-			return q.Order("checksum.created_at desc"), nil
+			return q.Order("checksum.datetime desc"), nil
 		}).
 		Relation("Institution").
 		Relation("IntellectualObject").
@@ -175,7 +175,10 @@ func (gf *GenericFile) saveChecksumsTx(tx *pg.Tx) error {
 			continue
 		}
 		checksum.GenericFileID = gf.ID
-		checksum.SetTimestamps()
+		now := time.Now().UTC()
+		if checksum.CreatedAt.IsZero() {
+			checksum.CreatedAt = now
+		}
 		validationErr := checksum.Validate()
 		if validationErr != nil {
 			common.Context().Log.Error().Msgf("GenericFile batch insertion failed on validation of checksum (%s) - %s. Error: %s", gf.Identifier, checksum.Digest, validationErr.Error())
@@ -220,16 +223,15 @@ func (gf *GenericFile) saveEventsTx(tx *pg.Tx) error {
 		event.InstitutionID = gf.InstitutionID
 		event.IntellectualObjectID = gf.IntellectualObjectID
 		event.GenericFileID = gf.ID
-		event.SetTimestamps()
 		validationErr := event.Validate()
 		if validationErr != nil {
-			common.Context().Log.Error().Msgf("GenericFile save failed on validation of event (%s) - %s. Error: %s", gf.Identifier, event.EventType, validationErr.Error())
+			common.Context().Log.Error().Msgf("GenericFile save failed on validation of event (%s) - %s. Error: %s", gf.Identifier, common.ConvertEventTypeToString(event.EventType), validationErr.Error())
 			return validationErr
 		}
 		// Premis events can only be inserted, not updated.
 		_, err := tx.Model(event).Insert()
 		if err != nil {
-			common.Context().Log.Error().Msgf("GenericFile batch insertion failed on insert of event (%s) - %s. Error: %s", gf.Identifier, event.EventType, err.Error())
+			common.Context().Log.Error().Msgf("GenericFile batch insertion failed on insert of event (%s) - %s. Error: %s", gf.Identifier, common.ConvertEventTypeToString(event.EventType), err.Error())
 			return err
 		}
 	}
@@ -395,7 +397,6 @@ func (gf *GenericFile) Delete() error {
 	if err != nil {
 		return err
 	}
-	deletionEvent.SetTimestamps()
 	valErr = deletionEvent.Validate()
 	if valErr != nil {
 		return valErr
@@ -435,11 +436,11 @@ func (gf *GenericFile) LastDeletionEvent() (*PremisEvent, error) {
 	return gf.lastEvent(constants.EventDeletion)
 }
 
-func (gf *GenericFile) lastEvent(eventType string) (*PremisEvent, error) {
+func (gf *GenericFile) lastEvent(eventType int) (*PremisEvent, error) {
 	query := NewQuery().
 		Where("generic_file_id", "=", gf.ID).
 		Where("event_type", "=", eventType).
-		OrderBy("created_at", "desc").
+		OrderBy("date_time", "desc").
 		Offset(0).
 		Limit(1)
 	return PremisEventGet(query)
@@ -520,7 +521,7 @@ func (gf *GenericFile) NewDeletionEvent() (*PremisEvent, error) {
 	}
 	now := time.Now().UTC()
 	return &PremisEvent{
-		Agent:                "APTrust preservation services",
+		Agent:                6,
 		DateTime:             now,
 		Detail:               "All copies of this file have been deleted from preservation storage",
 		EventType:            constants.EventDeletion,
@@ -528,7 +529,7 @@ func (gf *GenericFile) NewDeletionEvent() (*PremisEvent, error) {
 		InstitutionID:        gf.InstitutionID,
 		IntellectualObjectID: gf.IntellectualObjectID,
 		GenericFileID:        gf.ID,
-		Object:               "Minio S3 library",
+		Object:               3,
 		Outcome:              constants.OutcomeSuccess,
 		OutcomeDetail:        deletionRequestView.RequestedByEmail,
 		OutcomeInformation:   fmt.Sprintf("File deleted at the request of %s. Institutional approver: %s. This event confirms all preservation copies have been deleted.", deletionRequestView.RequestedByEmail, deletionRequestView.ConfirmedByEmail),

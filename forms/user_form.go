@@ -39,28 +39,25 @@ func NewUserForm(userToEdit *pgmodels.User, actingUser *pgmodels.User) (*UserFor
 
 func (f *UserForm) init() {
 	f.Fields["Name"] = &Field{
-		Name:        "Name",
-		ErrMsg:      pgmodels.ErrUserName,
-		Label:       "Name",
-		Placeholder: "Name",
+		Name:   "Name",
+		ErrMsg: pgmodels.ErrUserName,
+		Label:  "Name",
 		Attrs: map[string]string{
 			"required": "",
 		},
 	}
 	f.Fields["Email"] = &Field{
-		Name:        "Email",
-		ErrMsg:      pgmodels.ErrUserEmail,
-		Label:       "Email Address in format user@example.com",
-		Placeholder: "Email Address",
+		Name:   "Email",
+		ErrMsg: pgmodels.ErrUserEmail,
+		Label:  "Email Address in format user@example.com",
 		Attrs: map[string]string{
 			"required": "",
 		},
 	}
 	f.Fields["PhoneNumber"] = &Field{
-		Name:        "PhoneNumber",
-		ErrMsg:      pgmodels.ErrUserPhone,
-		Label:       "Phone",
-		Placeholder: "Phone in format 2125551212",
+		Name:   "PhoneNumber",
+		ErrMsg: pgmodels.ErrUserPhone,
+		Label:  "Phone in format 2125551212",
 		Attrs: map[string]string{
 			"pattern": "\\(?[0-9]{3}\\)?\\-?[0-9]{3}\\-?[0-9]{4}$",
 		},
@@ -75,10 +72,9 @@ func (f *UserForm) init() {
 		},
 	}
 	f.Fields["GracePeriod"] = &Field{
-		Name:        "GracePeriod",
-		Label:       "Must enable two-factor auth by",
-		Placeholder: "mm/dd/yyyy",
-		ErrMsg:      pgmodels.ErrUserGracePeriod,
+		Name:   "GracePeriod",
+		Label:  "Must enable two-factor auth by (mm/dd/yyyy)",
+		ErrMsg: pgmodels.ErrUserGracePeriod,
 		Attrs: map[string]string{
 			"min": "2021-01-01",
 			"max": "2099-12-31",
