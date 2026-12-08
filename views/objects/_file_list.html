@@ -21,14 +21,14 @@
   </div>
 
   <div class="box-content">
-    <div class="columns">
-      <div class="field is-grouped column is-half">
-        <label class="label is-sr-only" for="fileFilter">Basic Text Input</label>
+    <div>
+      <div class="field">
+        <label class="label file-filter" for="fileFilter">Filter by partial identifier or exact checksum:</label>
+      </div>
+      <div class="field is-grouped">
         <div class="control is-expanded">
-          <label>
-            Filter by partial identifier or exact checksum:
-            <input class="input" type="text" id="fileFilter" value="{{ .fileFilter }}">
-          </label>
+          <input class="input" type="text" id="fileFilter"
+            value="{{ .fileFilter }}">
         </div>
         <div class="control">
           <input class="button is-primary" type="button" value="Filter" onclick="filterFiles('{{ .state }}')" />
