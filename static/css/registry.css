@@ -887,9 +887,10 @@ a.box:active {
   color: #333030;
 }
 .button:focus, .button.is-focused {
-  padding: 2px;
-  border-width: 2px;
-  border-color: hsl(229deg, 53%, 53%);
+  outline-offset: 1px;
+  outline-style: solid;
+  outline-width: 4px;
+  outline-color: hsl(229deg, 53%, 53%);
   color: #333030;
 }
 .button:focus:not(:active), .button.is-focused:not(:active) {
@@ -1562,8 +1563,10 @@ a.box:active {
   color: #fff;
 }
 .button.is-success:focus, .button.is-success.is-focused {
-  border-color: #000000;
-  border-width: 4px;
+  outline-color: #000000;
+  outline-width: 4px;
+  outline-offset: 1px;
+  outline-style: solid;
   color: #fff;
 }
 .button.is-success:focus:not(:active), .button.is-success.is-focused:not(:active) {
@@ -6753,9 +6756,10 @@ pre.with-wrap {
   padding: 0 0.5rem;
 }
 .badge.filter-chip:focus {
-  padding: 2px;
-  border-width: 4px;
-  border-color: #000000;
+  outline-width: 4px;
+  outline-color: #000000;
+  outline-offset: 1px;
+  outline-style: solid;
 }
 .badge.filter-chip .icon {
   margin-left: 0.5rem;
