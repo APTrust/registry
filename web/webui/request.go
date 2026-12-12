@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"reflect"
+	"strconv"
 	"strings"
 
 	"github.com/APTrust/registry/common"
@@ -85,6 +86,22 @@ func (req *Request) GetFilterCollection() *pgmodels.FilterCollection {
 	fc := pgmodels.NewFilterCollection()
 	for _, key := range allowedFilters {
 		queryValues := req.GinContext.QueryArray(key)
+
+		// If filtering by event type, we need to convert
+		// This is because older URLs into Registry will have
+		// event type strings. These need to be converted to
+		// their corresponding integer event codes before filtering.
+		if key == "event_type" {
+			initialQueryValues := req.GinContext.QueryArray(key)
+			eventCode := 0
+			for index, val := range initialQueryValues {
+				eventCode = common.ConvertEventTypeToInt(val)
+				if eventCode != 0 {
+					queryValues[index] = strconv.Itoa(eventCode)
+				}
+			}
+		}
+
 		filter, _ := fc.Add(key, queryValues)
 		if !common.ListIsEmpty(queryValues) {
 			chips = append(chips, filter)

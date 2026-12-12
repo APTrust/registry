@@ -79,6 +79,7 @@ const (
 	UserDelete                         = "UserDelete"
 	UserDeleteSelf                     = "UserDeleteSelf"
 	UserGenerateBackupCodes            = "UserGenerateBackupCodes"
+	UserGenerateTOTP                   = "UserGenerateTOTP"
 	UserInit2FASetup                   = "UserInit2FASetup"
 	UserRead                           = "UserRead"
 	UserReadSelf                       = "UserReadSelf"
@@ -89,9 +90,12 @@ const (
 	UserTwoFactorGenerateSMS           = "UserTwoFactorGenerateSMS"
 	UserTwoFactorPush                  = "UserTwoFactorPush"
 	UserTwoFactorResend                = "UserTwoFactorResend"
+	UserTwoFactorTotpCancelSetup       = "UserTwoFactorTotpCancelSetup"
 	UserTwoFactorVerify                = "UserTwoFactorVerify"
 	UserUpdate                         = "UserUpdate"
 	UserUpdateSelf                     = "UserUpdateSelf"
+	UserValidateTOTP                   = "UserValidateTOTP"
+	UserValidateTOTPView               = "UserValidateTOTPView"
 	WorkItemCreate                     = "WorkItemCreate"
 	WorkItemDelete                     = "WorkItemDelete"
 	WorkItemRead                       = "WorkItemRead"
@@ -163,6 +167,7 @@ var Permissions = []Permission{
 	UserDelete,
 	UserDeleteSelf,
 	UserGenerateBackupCodes,
+	UserGenerateTOTP,
 	UserInit2FASetup,
 	UserRead,
 	UserReadSelf,
@@ -173,9 +178,12 @@ var Permissions = []Permission{
 	UserTwoFactorGenerateSMS,
 	UserTwoFactorPush,
 	UserTwoFactorResend,
+	UserTwoFactorTotpCancelSetup,
 	UserTwoFactorVerify,
 	UserUpdate,
 	UserUpdateSelf,
+	UserValidateTOTP,
+	UserValidateTOTPView,
 	WorkItemCreate,
 	WorkItemDelete,
 	WorkItemRead,
@@ -241,6 +249,7 @@ func initPermissions() {
 	instUser[UserComplete2FASetup] = true
 	instUser[UserConfirmPhone] = true
 	instUser[UserGenerateBackupCodes] = true
+	instUser[UserGenerateTOTP] = true
 	instUser[UserInit2FASetup] = true
 	instUser[UserReadSelf] = true
 	instUser[UserSignIn] = true
@@ -250,7 +259,10 @@ func initPermissions() {
 	instUser[UserTwoFactorGenerateSMS] = true
 	instUser[UserTwoFactorPush] = true
 	instUser[UserTwoFactorResend] = true
+	instUser[UserTwoFactorTotpCancelSetup] = true
 	instUser[UserTwoFactorVerify] = true
+	instUser[UserValidateTOTP] = true
+	instUser[UserValidateTOTPView] = true
 	instUser[UserUpdateSelf] = true
 	instUser[WorkItemRead] = true
 
@@ -285,6 +297,7 @@ func initPermissions() {
 	instAdmin[UserCreate] = true
 	instAdmin[UserDelete] = true
 	instAdmin[UserGenerateBackupCodes] = true
+	instAdmin[UserGenerateTOTP] = true
 	instAdmin[UserInit2FASetup] = true
 	instAdmin[UserReadSelf] = true
 	instAdmin[UserRead] = true
@@ -295,7 +308,10 @@ func initPermissions() {
 	instAdmin[UserTwoFactorGenerateSMS] = true
 	instAdmin[UserTwoFactorPush] = true
 	instAdmin[UserTwoFactorResend] = true
+	instAdmin[UserTwoFactorTotpCancelSetup] = true
 	instAdmin[UserTwoFactorVerify] = true
+	instAdmin[UserValidateTOTP] = true
+	instAdmin[UserValidateTOTPView] = true
 	instAdmin[UserUpdateSelf] = true
 	instAdmin[UserUpdate] = true
 	instAdmin[WorkItemRead] = true
@@ -363,6 +379,7 @@ func initPermissions() {
 	sysAdmin[UserDeleteSelf] = true
 	sysAdmin[UserDelete] = true
 	sysAdmin[UserGenerateBackupCodes] = true
+	sysAdmin[UserGenerateTOTP] = true
 	sysAdmin[UserInit2FASetup] = true
 	sysAdmin[UserReadSelf] = true
 	sysAdmin[UserRead] = true
@@ -373,7 +390,10 @@ func initPermissions() {
 	sysAdmin[UserTwoFactorGenerateSMS] = true
 	sysAdmin[UserTwoFactorPush] = true
 	sysAdmin[UserTwoFactorResend] = true
+	sysAdmin[UserTwoFactorTotpCancelSetup] = true
 	sysAdmin[UserTwoFactorVerify] = true
+	sysAdmin[UserValidateTOTP] = true
+	sysAdmin[UserValidateTOTPView] = true
 	sysAdmin[UserUpdateSelf] = true
 	sysAdmin[UserUpdate] = true
 	sysAdmin[WorkItemCreate] = true
